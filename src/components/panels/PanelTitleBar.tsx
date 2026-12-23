@@ -20,6 +20,7 @@ import { SplitCrumbs } from './SplitCrumbs'
 import { PanelTitleRoutes } from './PanelTitleRoutes'
 import { PanelTitleBarProps } from './types'
 import { SearchTabs } from './SearchTabs'
+import { decodeSegment } from '../../utils'
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
@@ -103,7 +104,9 @@ export const PanelTitleBar: FC<PanelTitleBarProps> = (props) => {
   const classes = useStyles({})
   const { pathname } = useLocation()
   // Lil' gross, but use Level2 route name first, otherwise Level1
-  const panelTitle = pathname.split('/')[2] || pathname.split('/')[1]
+  const panelTitle = decodeSegment(
+    pathname.split('/')[2] || pathname.split('/')[1]
+  )
 
   // Crumbs are hidden on Census and on the bare top-level routes (/, /Foo)
   const isCensus = useMatch(`${routes.local}/*`) !== null

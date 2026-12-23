@@ -88,3 +88,16 @@ export const showWelcomeIfSupport = (): string | null | boolean => {
     return true
   }
 }
+
+/**
+ * Decode a single URL path segment for display or lookups. React Router v6
+ * leaves `useLocation().pathname` percent-encoded, unlike `useParams` values.
+ * Split the pathname BEFORE decoding so that an encoded slash stays intact.
+ */
+export const decodeSegment = (segment = ''): string => {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    return segment // malformed, e.g. a stray "%"
+  }
+}

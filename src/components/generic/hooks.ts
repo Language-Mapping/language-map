@@ -5,7 +5,11 @@ import { useLocation, useMatch } from 'react-router-dom'
 import { routes } from 'components/config'
 import { HIDE_WELCOME_LOCAL_STG_KEY } from 'components/about'
 import { UItextTableID, UseUItext, Breakpoint } from './types'
-import { useWindowResize, showWelcomeIfSupport } from '../../utils'
+import {
+  decodeSegment,
+  useWindowResize,
+  showWelcomeIfSupport,
+} from '../../utils'
 
 export const useUItext = (id: UItextTableID): UseUItext => {
   const { data, isLoading, error } = useAirtable<{ text?: string }>('UI Text', {
@@ -99,8 +103,9 @@ export const usePageTitle = (): void => {
 
   useEffect(() => {
     const asArray = pathname.split('/')
-    const pageTitleViaPath: string =
+    const pageTitleViaPath = decodeSegment(
       asArray[4] || asArray[3] || asArray[2] || asArray[1]
+    )
 
     if (noFeatSelMatch) document.title = 'No site selected - NYC Languages'
     else if (censusDetailMatch)
