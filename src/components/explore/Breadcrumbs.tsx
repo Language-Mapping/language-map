@@ -6,6 +6,7 @@ import { Link } from '@mui/material'
 import { useLocation, Link as RouterLink, useMatch } from 'react-router-dom'
 import { BiHomeAlt } from 'react-icons/bi'
 
+import { decodePathLabel } from '../../utils'
 import { CurrentDetailCrumb } from './CurrentDetailCrumb'
 
 const useStyles = makeStyles((theme: Theme) =>
@@ -58,6 +59,7 @@ export const Breadcrumbs: FC = () => {
         <BiHomeAlt />
       </RouterLink>
       {pathnames.map((value, index) => {
+        const label = decodePathLabel(value)
         const last = index === pathnames.length - 1
         const to = `/${pathnames.slice(0, index + 1).join('/')}`
 
@@ -72,12 +74,12 @@ export const Breadcrumbs: FC = () => {
                 {isLangInstance ? (
                   <CurrentDetailCrumb />
                 ) : (
-                  <span className={classes.capital}>{value}</span>
+                  <span className={classes.capital}>{label}</span>
                 )}
               </span>
             )) || (
               <Link to={to} component={RouterLink} className={classes.capital}>
-                {value}
+                {label}
               </Link>
             )}
           </React.Fragment>

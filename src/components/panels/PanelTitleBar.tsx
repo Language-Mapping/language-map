@@ -16,6 +16,7 @@ import { HiOutlineSearch } from 'react-icons/hi'
 import { PanelCloseBtn } from 'components/panels'
 import { routes } from 'components/config/api'
 import { PANEL_TITLE_BAR_HT_MOBILE } from 'components/nav/config'
+import { decodePathLabel } from '../../utils'
 import { SplitCrumbs } from './SplitCrumbs'
 import { PanelTitleRoutes } from './PanelTitleRoutes'
 import { PanelTitleBarProps } from './types'
@@ -102,8 +103,8 @@ export const PanelTitleBar: FC<PanelTitleBarProps> = (props) => {
   const { mapRef } = props
   const classes = useStyles({})
   const { pathname } = useLocation()
-  // Lil' gross, but use Level2 route name first, otherwise Level1
-  const panelTitle = pathname.split('/')[2] || pathname.split('/')[1]
+  const [, level1, level2] = pathname.split('/')
+  const panelTitle = decodePathLabel(level2 || level1 || '')
 
   // Crumbs are hidden on Census and on the bare top-level routes (/, /Foo)
   const isCensus = useMatch(`${routes.local}/*`) !== null

@@ -5,7 +5,11 @@ import { useLocation, useMatch } from 'react-router-dom'
 import { routes } from 'components/config'
 import { HIDE_WELCOME_LOCAL_STG_KEY } from 'components/about'
 import { UItextTableID, UseUItext, Breakpoint } from './types'
-import { useWindowResize, showWelcomeIfSupport } from '../../utils'
+import {
+  decodePathLabel,
+  useWindowResize,
+  showWelcomeIfSupport,
+} from '../../utils'
 
 export const useUItext = (id: UItextTableID): UseUItext => {
   const { data, isLoading, error } = useAirtable<{ text?: string }>('UI Text', {
@@ -110,9 +114,10 @@ export const usePageTitle = (): void => {
     // Everything else gets the first available path segment, except for detail
     // view via Details or Table.
     else if (!detailsMatch?.params.id) {
+      const label = decodePathLabel(pageTitleViaPath)
       // CRED: https://flaviocopes.com/how-to-uppercase-first-letter-javascript/
       const pageTitleCapitalized =
-        pageTitleViaPath.charAt(0).toUpperCase() + pageTitleViaPath.slice(1)
+        label.charAt(0).toUpperCase() + label.slice(1)
 
       document.title = `${pageTitleCapitalized} - NYC Languages`
     }
