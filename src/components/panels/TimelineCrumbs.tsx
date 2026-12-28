@@ -14,7 +14,7 @@ import {
 
 import { RouteableTableNames } from 'components/context/types'
 import { icons } from 'components/config'
-import { decodeSegment } from '../../utils'
+import { decodePathLabel } from '../../utils'
 
 type TimelineCrumbsProps = {
   pathChunks: [string | RouteableTableNames]
@@ -61,11 +61,8 @@ export const TimelineCrumbs: FC<TimelineCrumbsProps> = (props) => {
     <Timeline className={classes.root}>
       {[...pathChunks].reverse().map((chunk, i) => {
         const firstOne = i === 0
-        const label = decodeSegment(chunk)
-        const panelIcon =
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
-          icons[label]
+        const label = decodePathLabel(chunk)
+        const panelIcon = icons[label]
         const to = `/${pathChunks.slice(0, pathChunks.length - i).join('/')}`
         const emptyIconClass = panelIcon ? '' : classes.wideEmptyIcon
 

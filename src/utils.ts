@@ -69,6 +69,16 @@ export const isAlpha = (ch: string): boolean => ch.match(/^[a-z]+$/i) !== null
 export const getAllLangFeatIDs = (data: InternalUse[]): string[] =>
   data.map((record) => record.id)
 
+// Decode a single pathname segment for display. Keep the original for links.
+export const decodePathLabel = (segment: string): string => {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    // A malformed escape in a shared URL should not break navigation.
+    return segment
+  }
+}
+
 // CRED:
 // www.geeksforgeeks.org/how-to-detect-touch-screen-device-using-javascript/
 export const isTouchEnabled = (): boolean =>
@@ -86,18 +96,5 @@ export const showWelcomeIfSupport = (): string | null | boolean => {
     return window.localStorage.getItem(HIDE_WELCOME_LOCAL_STG_KEY)
   } catch (e) {
     return true
-  }
-}
-
-/**
- * Decode a single URL path segment for display or lookups. React Router v6
- * leaves `useLocation().pathname` percent-encoded, unlike `useParams` values.
- * Split the pathname BEFORE decoding so that an encoded slash stays intact.
- */
-export const decodeSegment = (segment = ''): string => {
-  try {
-    return decodeURIComponent(segment)
-  } catch {
-    return segment // malformed, e.g. a stray "%"
   }
 }
