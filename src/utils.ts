@@ -69,6 +69,16 @@ export const isAlpha = (ch: string): boolean => ch.match(/^[a-z]+$/i) !== null
 export const getAllLangFeatIDs = (data: InternalUse[]): string[] =>
   data.map((record) => record.id)
 
+// Decode a single pathname segment for display. Keep the original for links.
+export const decodePathLabel = (segment: string): string => {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    // A malformed escape in a shared URL should not break navigation.
+    return segment
+  }
+}
+
 // CRED:
 // www.geeksforgeeks.org/how-to-detect-touch-screen-device-using-javascript/
 export const isTouchEnabled = (): boolean =>
