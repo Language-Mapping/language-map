@@ -155,13 +155,17 @@ export const useCensusSymb: Types.UseCensusSymb = (
       return
 
     const valuesCurrField = data.map((row) => row[field])
-    const means = stats.ckmeans(valuesCurrField, 5)
-    const firstItemLastClass = means[4][0]
+    // ckmeans needs at least one row per class and returns just one
+    // class when all counts are equal.
+    const means = stats.ckmeans(
+      valuesCurrField,
+      Math.min(5, valuesCurrField.length)
+    )
+    const firstItemLastClass = means[means.length - 1][0]
     const max = stats.max(valuesCurrField)
 
-    // TODO: rm if not using min
-    // low: (firstItemLastClass / stats.min(valuesCurrField)) * 100,
-    setHighLow({ high: (firstItemLastClass / max) * 100 })
+    // An all-zero field belongs at the low end of a valid 0–100 scale.
+    setHighLow({ high: max === 0 ? 100 : (firstItemLastClass / max) * 100 })
     mapToolsDispatch({
       type: 'SET_CENSUS_HIGH_LOW',
       payload: { high: max, low: 0 },
@@ -172,7 +176,7 @@ export const useCensusSymb: Types.UseCensusSymb = (
       const total = row[field]
 
       map.setFeatureState(featConfig, {
-        total: (total / max) * 100,
+        total: max === 0 ? 0 : (total / max) * 100,
       } as { total: number })
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
